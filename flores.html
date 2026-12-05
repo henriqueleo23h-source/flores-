@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07100d">
+<title>Te amo, Beatriz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap">
+<style>
+:root{--bg:#07100d;--glow:#2f7a5a;--stem:#e07a52;--pink:#ff6b7f;--pink2:#ffb19a;--g1:#2be06a;--g2:#0a5a2c;--dot:#f5d76e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg)}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#stage{position:relative;z-index:1;width:min(100vw,100vh*.645);width:min(100vw,100dvh*.645);aspect-ratio:400/620}
+svg{width:100%;height:100%;overflow:visible;display:block}
+svg *{transform-box:fill-box}
+#halo{fill:url(#hg);animation:fade 3s 4s ease-out backwards}
+.star{fill:#cfe9dc;animation:fade 2s ease-out backwards}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#rise{display:flex;flex-direction:column;will-change:transform;animation:rise var(--rd,40s) linear infinite}
+.row{display:flex;justify-content:center;white-space:nowrap;font-size:calc(min(100vw,100vh*.645)/400*17);font-size:calc(min(100vw,100dvh*.645)/400*17);line-height:1.6;font-weight:600;color:rgba(255,255,255,.97);text-shadow:0 0 10px rgba(255,255,255,.35);font-family:"Cormorant Garamond",Georgia,"Noto Serif","Hiragino Mincho ProN","Malgun Gothic","PingFang SC",serif;animation:fade 1.5s var(--t) ease-out backwards,drift 7s ease-in-out infinite alternate}
+.row:nth-child(even){animation-direction:normal,alternate-reverse}
+.row span{flex:none;margin:0 .9em}
+.stem{fill:none;stroke:var(--stem);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw var(--d) var(--t) cubic-bezier(.4,.1,.3,1) backwards}
+.grow{transform-origin:50% 100%;animation:up var(--d,1.6s) var(--t,0s) cubic-bezier(.3,1.2,.4,1) backwards}
+.pop{transform-origin:50% 50%;animation:pop var(--d,1s) var(--t,0s) cubic-bezier(.3,1.5,.5,1) backwards}
+.bloom{filter:drop-shadow(0 0 8px rgba(255,205,225,.6))}
+.fly{fill:var(--dot);animation:float var(--d) var(--t) ease-in-out infinite backwards}
+.sway{animation:sway 5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes up{from{transform:scale(.05)}}
+@keyframes pop{from{transform:scale(0) rotate(-25deg)}}
+@keyframes fade{from{opacity:0}}
+@keyframes float{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-90px);opacity:0}}
+@keyframes sway{to{transform:rotate(1.2deg)}}
+@keyframes rise{to{transform:translateY(-50%)}}
+@keyframes drift{from{translate:-1.6em 0}to{translate:1.6em 0}}
+p{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;padding:6px 14px;border-radius:99px;background:rgba(7,16,13,.78);white-space:nowrap;font-size:13px;color:#d5e8dd;animation:fade 2s 9s backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage"><svg id="s" viewBox="0 -200 400 620" aria-label="Lírios crescendo sobre a frase Te amo, Beatriz em vários idiomas"></svg></div>
+<p>Toque para ver de novo</p>
+<script>
+(function(){
+var svg=document.getElementById('s');
+function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+function build(){
+  var r=rng(42),h='';
+  h+='<defs><radialGradient id="dk"><stop offset="0" stop-color="#07100d" stop-opacity=".88"/><stop offset=".55" stop-color="#07100d" stop-opacity=".7"/><stop offset="1" stop-color="#07100d" stop-opacity="0"/></radialGradient><radialGradient id="hg" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#3f9a74" stop-opacity=".55"/><stop offset="1" stop-color="#3f9a74" stop-opacity="0"/></radialGradient>'+
+     '<linearGradient id="gg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b6a30"/><stop offset="1" stop-color="#34f07a"/></linearGradient>'+
+     '<radialGradient id="bg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#2fd36b"/><stop offset="1" stop-color="#0a4a28"/></radialGradient>'+
+     '<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46c46a"/><stop offset="1" stop-color="#1f8a46"/></linearGradient>'+
+     '<linearGradient id="pt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2e48a"/><stop offset=".3" stop-color="#fff8f2"/><stop offset="1" stop-color="#ffb3c8"/></linearGradient>'+
+     '<linearGradient id="pt2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9c96a"/><stop offset=".3" stop-color="#f8dfe6"/><stop offset="1" stop-color="#f49ab6"/></linearGradient></defs>';
+  h+='<ellipse cx="200" cy="290" rx="200" ry="210" fill="url(#dk)" style="animation:fade 3s 1.5s ease-out backwards"/><ellipse id="halo" cx="200" cy="260" rx="260" ry="220"/>';
+  for(var i=0;i<100;i++){h+='<circle class="star" style="animation-delay:'+(r()*3).toFixed(2)+'s" cx="'+(-60+r()*520).toFixed(0)+'" cy="'+(-210+r()*600).toFixed(0)+'" r="'+(.6+r()*.9).toFixed(1)+'" opacity="'+(.25+r()*.5).toFixed(2)+'"/>'}
+  // frase de fundo em vários idiomas
+  var L=["Te amo, Beatriz","I love you, Beatriz","Te quiero, Beatriz","Je t’aime, Beatriz","Ti amo, Beatriz","Ich liebe dich, Beatriz","ベアトリス、愛してる","베아트리스, 사랑해","Я люблю тебя, Беатрис","贝娅特丽丝，我爱你"];
+  var u=Math.min(innerWidth,innerHeight*.645)/400,NR=Math.ceil(innerHeight/(u*27.2))+2,NR=NR+NR%2,NS=Math.ceil(innerWidth/(u*17*8))+2,bg='';for(var j=0;j<NR;j++){var row='';for(var k=0;k<NS;k++){row+='<span>'+L[(j*3+k)%L.length]+'</span>'}bg+='<div class="row" style="--t:'+(Math.abs(j-NR/2)*.07).toFixed(2)+'s">'+row+'</div>'}document.getElementById('bg').innerHTML='<div id="rise" style="--rd:'+(NR*1.6)+'s">'+bg+bg+'</div>';
+  // lírio
+  var P="M0 0C-9 -14 -8 -34 0 -50C8 -34 9 -14 0 0Z";
+  function pet(a,f){return '<path d="'+P+'" fill="'+f+'" transform="rotate('+a+')"/>'}
+  var LILY=pet(-70,"url(#pt2)")+pet(70,"url(#pt2)")+pet(0,"url(#pt2)")+pet(-35,"url(#pt)")+pet(35,"url(#pt)")+'<ellipse cx="0" cy="-7" rx="4" ry="9" fill="#d9e97c" opacity=".85"/>';
+  [-16,-6,6,16].forEach(function(s){LILY+='<path d="M0 -5Q'+(s*.4)+' -22 '+s+' -37" stroke="#efe9b0" stroke-width="1.2" fill="none"/><ellipse cx="'+s+'" cy="-38" rx="2.2" ry="4.6" fill="#f08a2a" transform="rotate('+(s*2.4)+' '+s+' -38)"/>'});
+  // arbusto de folhas redondas (esquerda)
+  h+='<g>';
+  for(i=0;i<9;i++){var a=-40+i*14,x=120+i*12,y=352+Math.sin(i*.7)*12;
+    h+='<ellipse class="pop" style="--t:'+(3.4+i*.12).toFixed(2)+'s" cx="'+x+'" cy="'+y.toFixed(0)+'" rx="17" ry="26" fill="url(#bg2)" transform="rotate('+a+' '+x+' '+y.toFixed(0)+')"/>'}
+  h+='</g>';
+  // hastes
+  var st=[['M198 400C190 340 160 290 148 232',1.2,3.0],['M202 400C210 340 245 280 252 222',1.2,3.2],['M200 400C198 320 202 220 200 138',2.2,1.4]];
+  st.forEach(function(s,k){h+='<path class="stem" pathLength="1" stroke-width="'+(k==2?5:4)+'" style="--d:'+s[1]+'s;--t:'+(k==2?1.4:s[2])+'s" d="'+s[0]+'"/>'});
+  // broto inicial
+  // folhas ao longo da haste central
+  var ly=[300,280,258,236,214,192,170,152];
+  ly.forEach(function(y,i){var side=i%2?1:-1,x=200+(i%3-1)*.6;
+    h+='<g transform="translate('+x+' '+y+') rotate('+(side*(38+i*2))+')"><ellipse class="grow" style="--t:'+(2.2+i*.18).toFixed(2)+'s;transform-origin:'+(side>0?'0%':'100%')+' 50%" cx="'+(side*15)+'" cy="0" rx="22" ry="5.5" fill="url(#lf)"/></g>'});
+  // folhas das hastes laterais
+  [[170,285,-1],[160,262,-1],[232,285,1],[240,262,1],[182,320,1],[218,320,-1]].forEach(function(f,i){
+    h+='<g transform="translate('+f[0]+' '+f[1]+') rotate('+(f[2]*45)+')"><ellipse class="grow" style="--t:'+(3.8+i*.12).toFixed(2)+'s" cx="'+(f[2]*13)+'" cy="0" rx="18" ry="4.5" fill="url(#lf)"/></g>'});
+  // flores
+  [[148,232,1,4.2,1.05],[252,222,-1,4.5,1.05],[200,138,0,3.9,1.2]].forEach(function(f){
+    var x=f[0],y=f[1],sc=f[4];
+    h+='<g class="bloom" transform="translate('+x+' '+y+') rotate('+(-14*f[2])+') scale('+sc+')"><g class="pop" style="--t:'+f[3]+'s;--d:1.6s;transform-origin:50% 100%">'+
+      LILY+
+      ''+
+      ''+
+      '</g></g>'});
+  // capim
+  var gr=[];
+  for(i=0;i<26;i++){var x=62+r()*276,hh=40+r()*90,lean=(x<200?-1:1)*(r()*38+4)*(r()>.35?1:-1);
+    if(Math.abs(x-200)<28)hh*=.8;
+    gr.push([x,hh,lean,3.2+r()*3])}
+  h+='<g class="sway">';
+  gr.forEach(function(g){var x=g[0],H=g[1],L=g[2],w=3+H/30;
+    h+='<path class="grow" style="--t:'+g[3].toFixed(2)+'s;--d:1.8s" fill="url(#gg)" d="M'+(x-w)+' 402Q'+(x-w+L*.3)+' '+(402-H*.6)+' '+(x+L)+' '+(402-H)+'Q'+(x+w+L*.35)+' '+(402-H*.5)+' '+(x+w)+' 402Z"/>'});
+  h+='</g>';
+  // partículas
+  for(i=0;i<14;i++){h+='<circle class="fly" style="--x:'+(-30+r()*60).toFixed(0)+'px;--d:'+(4+r()*4).toFixed(1)+'s;--t:'+(5+r()*5).toFixed(1)+'s" cx="'+(120+r()*160).toFixed(0)+'" cy="'+(150+r()*120).toFixed(0)+'" r="'+(1+r()*1.6).toFixed(1)+'"/>'}
+  svg.innerHTML=h;
+}
+build();
+document.body.addEventListener('click',function(){svg.innerHTML='';void svg.offsetWidth;build()});
+var lw=innerWidth,tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){if(innerWidth!==lw){lw=innerWidth;svg.innerHTML='';build()}},250)});
+})();
+</script>
+</body>
+</html>
